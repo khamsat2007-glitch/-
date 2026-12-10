@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القرآن الكريم | صدقة جارية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">أَثَرٌ يَبْقَى</a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="quran.html" class="active">القرآن الكريم</a></li>
+            <li><a href="azkar.html">السبحة والأذكار</a></li>
+            <li><a href="memories.html">صور وذكريات</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="section-title">الاستماع للقرآن الكريم</h1>
+        <p style="text-align: center; margin-bottom: 30px;">اجعل استماعك وتلاوتك بنية إهداء الثواب لروحه الطاهرة</p>
+
+        <div class="card" style="text-align: center;">
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-bottom: 25px;">
+                <select id="reciterSelect" style="padding: 12px; border-radius: 10px; border: 1px solid #ccc; font-size: 1rem;">
+                    <option value="https://server8.mp3quran.net/afs/">مشاري راشد العفاسي</option>
+                    <option value="https://server10.mp3quran.net/minsh/">محمد صديق المنشاوي</option>
+                    <option value="https://server13.mp3quran.net/husr/">محمود خليل الحصري</option>
+                    <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
+                </select>
+
+                <select id="surahSelect" style="padding: 12px; border-radius: 10px; border: 1px solid #ccc; font-size: 1rem;">
+                    <option value="001">سورة الفاتحة</option>
+                    <option value="002">سورة البقرة</option>
+                    <option value="018">سورة الكهف</option>
+                    <option value="036">سورة يس</option>
+                    <option value="055">سورة الرحمن</option>
+                    <option value="056">سورة الواقعة</option>
+                    <option value="067">سورة الملك</option>
+                    <option value="112">سورة الإخلاص</option>
+                </select>
+            </div>
+
+            <audio id="quranPlayer" controls style="width: 100%; max-width: 600px; margin-top: 10px;">
+                <source id="audioSource" src="https://server8.mp3quran.net/afs/001.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h3 style="color: var(--primary); margin-bottom: 10px;">مصحف التصفح السريع (سورة الفاتحة وسورة الملك)</h3>
+            <p style="font-family: 'Amiri', serif; font-size: 1.5rem; line-height: 2.3; background: #fdfcf7; padding: 25px; border-radius: 12px; border: 1px solid #eee;">
+                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>نسألكم الفاتحة والدعاء له بالرحمة والمغفرة</p>
+    </footer>
+
+    <script>
+        const reciterSelect = document.getElementById('reciterSelect');
+        const surahSelect = document.getElementById('surahSelect');
+        const quranPlayer = document.getElementById('quranPlayer');
+        const audioSource = document.getElementById('audioSource');
+
+        function updateAudio() {
+            const url = reciterSelect.value + surahSelect.value + ".mp3";
+            audioSource.src = url;
+            quranPlayer.load();
+            quranPlayer.play();
+        }
+
+        reciterSelect.addEventListener('change', updateAudio);
+        surahSelect.addEventListener('change', updateAudio);
+    </script>
+
+</body>
+</html>

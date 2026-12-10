@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السبحة الإلكترونية والأذكار | صدقة جارية</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .tasbeeh-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--secondary), var(--primary));
+            color: var(--gold);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 10px 30px rgba(15, 61, 62, 0.3);
+            border: 5px solid var(--gold);
+            transition: transform 0.1s;
+        }
+        .tasbeeh-circle:active { transform: scale(0.95); }
+        .count-num { font-size: 3.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">أَثَرٌ يَبْقَى</a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="quran.html">القرآن الكريم</a></li>
+            <li><a href="azkar.html" class="active">السبحة والأذكار</a></li>
+            <li><a href="memories.html">صور وذكريات</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="section-title">السبحة الإلكترونية</h1>
+        <div class="card" style="text-align: center;">
+            <select id="zekrText" style="padding: 10px 20px; border-radius: 25px; border: 2px solid var(--gold); font-size: 1.1rem; font-weight: bold; color: var(--primary);">
+                <option>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</option>
+                <option>أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ</option>
+                <option>اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ</option>
+                <option>لَا إِلَهَ إِلَّا اللَّهُ</option>
+                <option>اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ</option>
+            </select>
+
+            <div class="tasbeeh-circle" onclick="incrementCount()">
+                <span class="count-num" id="counter">0</span>
+                <span style="color: white; font-size: 0.9rem;">اضغط للتسبيح</span>
+            </div>
+
+            <button class="btn" onclick="resetCount()" style="background: #e5e7eb; color: #374151; font-size: 0.9rem;">تصفير العداد</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>نسألكم الفاتحة والدعاء له بالرحمة والمغفرة</p>
+    </footer>
+
+    <script>
+        let count = localStorage.getItem('sadaqah_tasbeeh') ? parseInt(localStorage.getItem('sadaqah_tasbeeh')) : 0;
+        const counterDisplay = document.getElementById('counter');
+        counterDisplay.innerText = count;
+
+        function incrementCount() {
+            count++;
+            counterDisplay.innerText = count;
+            localStorage.setItem('sadaqah_tasbeeh', count);
+        }
+
+        function resetCount() {
+            count = 0;
+            counterDisplay.innerText = count;
+            localStorage.setItem('sadaqah_tasbeeh', 0);
+        }
+    </script>
+
+</body>
+</html>

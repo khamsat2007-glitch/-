@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #0f3d3e;      /* أخضر زمردي داكن */
+    --secondary: #1e6f5c;    /* أخضر هادئ */
+    --gold: #c8a96a;         /* ذهبي مطفي */
+    --bg-light: #f8f9f5;     /* خلفية كريمي مريحة للعين */
+    --text-dark: #1f2937;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    direction: rtl;
+    line-height: 1.8;
+}
+
+/* القائمة العلوية */
+nav {
+    background: var(--primary);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    color: var(--gold);
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--gold);
+}
+
+/* الحاوية الرئيسية */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* قسم الهيرو */
+.hero {
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary), #092627);
+    color: var(--white);
+    padding: 60px 20px;
+    border-radius: 0 0 40px 40px;
+    position: relative;
+}
+
+.profile-frame {
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    padding: 5px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* الكروت */
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    border-top: 3px solid var(--gold);
+}
+
+.section-title {
+    font-family: 'Amiri', serif;
+    color: var(--primary);
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* الأزرار */
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--primary);
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    background: #b59556;
+    transform: translateY(-2px);
+}
+
+/* الفوتر */
+footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    nav { flex-direction: column; gap: 15px; }
+    .hero h1 { font-size: 1.8rem; }
+}

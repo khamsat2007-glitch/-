@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صور وذكريات | صدقة جارية</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .photo-card {
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            text-align: center;
+        }
+        .photo-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .photo-card p {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="logo">أَثَرٌ يَبْقَى</a>
+        <ul class="nav-links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="quran.html">القرآن الكريم</a></li>
+            <li><a href="azkar.html">السبحة والأذكار</a></li>
+            <li><a href="memories.html" class="active">صور وذكريات</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1 class="section-title">ألبوم الذكريات</h1>
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="p1.jpeg" alt="ذكرى 1" onerror="this.src='https://via.placeholder.com/300x230/0f3d3e/c8a96a?text=صورة+1'">
+                <p>ابتسامته التي لا تُنسى</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="p2.jpeg" alt="ذكرى 2" onerror="this.src='https://via.placeholder.com/300x230/0f3d3e/c8a96a?text=صورة+2'">
+                <p>دايما فاكرينك بالخير</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="p3.jpeg" alt="ذكرى 3" onerror="this.src='https://via.placeholder.com/300x230/0f3d3e/c8a96a?text=صورة+3'">
+                <p>دايما في القلب</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="p4.jpeg" alt="ذكرى 4" onerror="this.src='https://via.placeholder.com/300x230/0f3d3e/c8a96a?text=صورة+4'">
+                <p>أجمل الذكريات</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="p5.jpeg" alt="ذكرى 5" onerror="this.src='https://via.placeholder.com/300x230/0f3d3e/c8a96a?text=صورة+5'">
+                <p>رحمك الله وطيّب ثراك</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="p6.jpeg" alt="ذكرى 6" onerror="this.src='https://via.placeholder.com/300x230/0f3d3e/c8a96a?text=صورة+6'">
+                <p>أثر لا يزول</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">اترك دعوة أو ذكرى طيبة</h2>
+        <div class="card">
+            <form id="duaForm" style="display: flex; flex-direction: column; gap: 15px;">
+                <input type="text" id="senderName" placeholder="اسمك (اختياري)" style="padding: 12px; border-radius: 8px; border: 1px solid #ccc;">
+                <textarea id="duaMessage" rows="3" placeholder="اكتب دعوة صادقة أو موقفاً جميلاً تذكره به..." required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc;"></textarea>
+                <button type="submit" class="btn" style="align-self: flex-start;">إرسال الدعاء</button>
+            </form>
+        </div>
+
+        <div id="duaList">
+            <div class="card">
+                <strong>حفيده:</strong>
+                <p>رحمك الله يا جدي وجعل مثواك الجنة، ستظل دائماً في قلوبنا ودعواتنا.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>نسألكم الفاتحة والدعاء له بالرحمة والمغفرة</p>
+    </footer>
+
+    <script>
+        document.getElementById('duaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value || "محبّ للفقيد";
+            const msg = document.getElementById('duaMessage').value;
+
+            const newCard = document.createElement('div');
+            newCard.className = 'card';
+            newCard.innerHTML = `<strong>${name}:</strong><p>${msg}</p>`;
+
+            document.getElementById('duaList').prepend(newCard);
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
